@@ -7,172 +7,33 @@ const emptyLetters = document.getElementsByClassName("emptyLetters");
 const gallows = document.getElementById("gallows");
 const usedLetterSection = document.getElementById("usedLetterSection");
 const buttons = document.getElementsByTagName("button");
-
-const wordList = {
-  animals: [
-    "cat",
-    "dog",
-    "bunny",
-    "rabbit",
-    "panda",
-    "capybara",
-    "monkey",
-    "kitten",
-    "puppy",
-    "cow",
-    "horse",
-    "chicken",
-    "sheep",
-    "pig",
-    "lamb",
-    "donkey",
-    "dinosaur",
-    "pterodactyl",
-    "woolly mammoth",
-    "sabre tooth tiger",
-    "elephant",
-    "pelican",
-    "goat",
-    "wolf",
-    "great wolf",
-    "tiger"
-  ],
-  people: [
-    "korra",
-    "sam",
-    "leo",
-    "dash",
-    "whitney",
-    "sankara",
-    "liliana",
-    "ruthie",
-    "ruby",
-    "sophia",
-    "mira",
-    "chase",
-    "val",
-    "jenny",
-    "amy",
-    "rebecca",
-    "bea",
-    "trey",
-    "daniel",
-    "baah",
-  ],
-  cars: [
-    "mustang",
-    "bugatti",
-    "toyota",
-    "chevy",
-    "double-decker bus",
-    "minivan",
-    "van",
-    "bus",
-    "forklift",
-    "limo",
-    "firetruck",
-    "ambulance",
-    "police car",
-    "car",
-    "matchbox",
-    "delorean",
-    "kitt",
-    "accopaopa",
-    "flying car"
-  ],
-  cartoons: [
-    "bluey",
-    "bingo",
-    "mom",
-    "dad",
-    "bandit",
-    "chili",
-    "superkitties",
-    "ginny",
-    "sparks",
-    "buddy",
-    "bitsy",
-    "paw patrol",
-    "chase",
-    "marshall",
-    "skye",
-    "zuma",
-    "everest",
-    "rubble",
-    "rider",
-    "liberty",
-  ],
-  youtubers: [
-    "camodo gaming",
-    "kindly keyin",
-    "unspeakable",
-    "mr beast",
-    "spycakes",
-    "ob",
-    "glitch",
-    "oh my god person",
-    "preston",
-    "the angry videogame nerd",
-    "isabel and caleb"
-  ],
-  videogames: [
-    "wobbly life",
-    "minecraft",
-    "i am fish",
-    "beamng",
-    "teardown",
-    "dronko wanko",
-    "big brain run",
-    "animal suika",
-    "gato roboto",
-    "super mario bros",
-    "plants vs zombies",
-  ],
-  songs: ["lava chicken", "im a gummy bear", "unstopable"],
-  movies: [
-    "ghostbusters",
-    "daddy daycare",
-    "home alone",
-    "garfield",
-    "minecraft movie",
-    "super mario bros movie",
-    "pixels",
-    "kungfu panda",
-    "",
-  ],
-  // tvshows: ["dexter"],
-  books: [
-    "i want my book back",
-    "murder the truth",
-    "the hug machine",
-    "lou",
-    "peanut goes for the gold",
-    "you read to me i'll read to you",
-    "if you give a mouse a cookie",
-    "if you give a cat a cupcake",
-    "if you give a moose a muffin",
-    "kitty",
-    "goodnight moon",
-    "click clack goodnight",
-    "little blue truck",
-    "my bike",
-    "the crayons love our planet",
-    "too many rabbits",
-    "inside cat",
-    "mad at dad",
-    "who is the mystery reader",
-    "cats can't read",
-    "penelope rex and the problem with pets",
-    "where the wild things are",
-    "the cat way",
-    "no david",
-    "that is not a good idea"
-  ],
-  scrabbledictionary: dictionary,
-  // games: [""]
-};
+// import { wordList } from "./wordlist.js";
+import { wordList } from "./blues_wordlist.js";
 
 let word;
+let description;
+
+console.log(wordList)
+for (let i = 0; i < Object.keys(wordList).length; i++) {
+  console.log("here")
+  const categorySection = document.getElementById("categories")
+
+  const word = Object.keys(wordList)[i]
+  console.log("word: ",word)
+
+  const wordBtn = document.createElement("button")
+  wordBtn.innerText = word
+
+  let idWord = ''
+  for (let i = 0; i < word.length; i++) {
+    if (word[i] != " ") {
+      idWord+= word[i]
+    }
+  }
+  wordBtn.id = idWord
+
+  categorySection.append(wordBtn)
+}
 
 for (let button of buttons) {
   button.addEventListener("click", selectRandomWord);
@@ -180,11 +41,11 @@ for (let button of buttons) {
 
 function selectRandomWord() {
   showdef = true;
-  const category = wordList[this.id];
+  const category = wordList[this.innerText];
   const randomNum = Math.floor(Math.random() * category.length);
-  // console.log(randomNum)
-  word = category[randomNum];
-  // console.log(word)
+  word = Object.keys(category[randomNum])[0];
+  description = Object.values(category[randomNum])[0]
+
   document.removeEventListener("keypress", handleSubmitStartingWord);
 
   for (let button of buttons) {
@@ -233,9 +94,9 @@ let usedPile = [];
 // const server = `http://127.0.0.1:5500/client`;
 const server = `https://danhenrydev.com/projects/hangman/client`;
 
-const inputField = document.getElementById("inputField");
+// const inputField = document.getElementById("inputField");
 
-inputField.value = "hello";
+// inputField.value = "hello";
 
 // console.log(inputField.value)
 // document.addEventListener("readystatechange", () => {
@@ -262,12 +123,18 @@ function placeEmptySpaces(word) {
   // console.log(inputField.value)
 }
 
-async function checkInputAgainstWord(word, key) {
-  if (word.includes(key)) {
+async function checkInputAgainstWord(key) {
+  console.log(key)
+  if (key === " ") {
+    return
+  }
+  console.log("word",word)
+  console.log('description: ',description)
+  if (word.toLowerCase().includes(key.toLowerCase())) {
     for (let i = 0; i < word.length; i++) {
-      if (word[i] === key) {
-        usedPile.push(key);
-        emptyLetters[i].textContent = key;
+      if (word[i].toLowerCase() === key.toLowerCase()) {
+        usedPile.push(key.toLowerCase());
+        emptyLetters[i].textContent = key.toLowerCase();
       }
     }
 
@@ -279,16 +146,16 @@ async function checkInputAgainstWord(word, key) {
     let checkWord = "";
     for (let i = 0; i < word.length; i++) {
       if (word[i] !== " ") {
-        checkWord += word[i];
+        checkWord += word[i].toLowerCase();
       }
     }
 
     if (playedWord === checkWord) {
-      setTimeout(() => {
+      // setTimeout(() => {
 
-        createEndGameContent();
+        await createEndGameContent();
         alert("Congratulations! You Win!");
-      }, 500);
+      // }, 500);
     }
   } else {
     if (!usedPile.includes(key)) {
@@ -327,13 +194,14 @@ function handleSubmitStartingWord(event) {
   word = wordEntry.value;
   // console.log(word)
   for (let i = 0; i < word.length; i++) {
-    if (!allowedCharacters.includes(word[i])) {
+    if (!allowedCharacters.includes(word[i].toLowerCase())) {
       return;
     }
   }
 
   const key = event.key.toLowerCase() || event.keyCode;
   if (key === "enter" && word.length > 0) {
+    console.log("word: ",word)
     document.removeEventListener("keypress", handleSubmitStartingWord);
 
     document.addEventListener("keypress", checkWord);
@@ -344,7 +212,7 @@ function handleSubmitStartingWord(event) {
 
 function addTextField() {
   const textField = document.createElement("input");
-  textField.id = "inputField";
+  textField.id = "textInputField";
   textField.autocomplete = "off";
   textField.autofocus = true;
   document.getElementById("gameplayLetters").after(textField);
@@ -354,12 +222,13 @@ function checkWord(event) {
   const key = event.key.toLowerCase() || event.keyCode;
 
   if (allowedCharacters.includes(key)) {
-    checkInputAgainstWord(word, key);
+    checkInputAgainstWord(key);
   }
 }
 
 function restartGame() {
   word = "";
+  description = "";
   location.reload();
 }
 
@@ -375,22 +244,29 @@ async function lookUpWordInDictionary(word) {
     data.message ===
     "Sorry pal, we couldn't find definitions for the word you were looking for."
   ) {
-    return `I can't find a definition for ${displayedword}.`;
+    // const def = checkLocalDictionary(word)
+    if (description.length !== 0) {
+      return `${displayedword}: ${description}`;
+    }
   }
-  return `${displayedword}: ${data[0].meanings[0].definitions[0].definition}`;
+  if (!data[0].meanings[0]) {
+    return "not found"
+  } else {
+    return `${displayedword}: ${data[0].meanings[0].definitions[0].definition}`;
+  }
 }
 
 async function createEndGameContent() {
   const defcont = document.createElement("div");
   console.log(word);
   const text = await lookUpWordInDictionary(word);
-  console.log(text);
+  // console.log(text);
 
   defcont.textContent = text;
 
   const hr = document.createElement("hr");
   const restartBtn = document.createElement("button");
-  restartBtn.style.display = "block";
+  // restartBtn.style.display = "block";
   restartBtn.textContent = "Restart";
   restartBtn.addEventListener("click", restartGame);
 
@@ -399,7 +275,14 @@ async function createEndGameContent() {
   gallows.before(hr);
   gallows.before(defcont);
   defcont.after(br);
-  defcont.append(restartBtn);
+  defcont.after(restartBtn);
 
   restartBtn.focus()
 }
+
+// function checkLocalDictionary(word) {
+// console.log("word",word)
+
+// let output = word
+// return output
+// }

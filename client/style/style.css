@@ -1,36 +1,79 @@
 body {
     background-color: gray;
-    /* display: flex;
-    flex-direction: column; */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(12px, 2.5em, 3em);
+    /* display: flex; */
+    /* flex-direction: row; */
+}
+
+body > div > div {
+    text-align: center;
+    /* background-color: blue; */
+}
+
+body > div {
+    padding-top: 1rem;
+    text-align: center;
+    /* background-color: red; */
+    /* display: flex; */
+    /* flex-direction: column; */
 }
 
 #gameplayLetters {
-        display: flex;
-    flex-direction: row;
+    /* display: flex; */
+    /* flex-direction: row; */
+    /* height: 2em; */
+    /* width: 2em; */
 }
 
 .emptyLetters {
     border: 1px solid black;
-    width: 1em;
-    height: 1em;
-    text-align: center;
-    padding: .5em;
-    font-size: x-large;
+    /* width: 2em; */
+    /* height: 1rem; */
+    /* min-height: 1rem; */
+    /* min-width: 1rem; */
+    aspect-ratio: 1/1;
+    /* text-align: center; */
+    padding: 1rem;
+    /* display: flex; */
+    /* flex-direction: row; */
+    /* align-items: center; */
+    /* font-size: x-large; */
     /* margin-right:auto; */
     /* visibility: hidden; */
 }
 
 .usedLetters {
-    font-size: x-large;
+    /* font-size: x-large; */
     /* color: white; */
     text-shadow: 1px white;
 }
 
-#inputField {
+#inputField, #textInputField {
     visibility: hidden;
+}
+
+input{
+    height: 2em;
+    border-radius: .5em;
+    text-indent: .5em;
 }
 
 #restartBtn:focus {
     text-decoration: none;
     border: none;
+}
+
+button {
+    height: 3em;
+    font-size: clamp(16px, 1em, 3.5em);
+    font-weight: bolder;
+}
+
+#gallows {
+    height: 400px;
+    width: 400px;
 }
