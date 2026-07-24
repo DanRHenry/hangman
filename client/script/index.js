@@ -1,4 +1,5 @@
-import { dictionary } from "../Dictionary/dictionary.js";
+import { allowedCharacters } from "./allowedcharacters.js";
+import { wordList } from "./wordlist.js";
 
 // console.log("dictionary: ",dictionary)
 let showdef = false;
@@ -7,170 +8,8 @@ const emptyLetters = document.getElementsByClassName("emptyLetters");
 const gallows = document.getElementById("gallows");
 const usedLetterSection = document.getElementById("usedLetterSection");
 const buttons = document.getElementsByTagName("button");
+const inputField = document.getElementById("inputField");
 
-const wordList = {
-  animals: [
-    "cat",
-    "dog",
-    "bunny",
-    "rabbit",
-    "panda",
-    "capybara",
-    "monkey",
-    "kitten",
-    "puppy",
-    "cow",
-    "horse",
-    "chicken",
-    "sheep",
-    "pig",
-    "lamb",
-    "donkey",
-    "dinosaur",
-    "pterodactyl",
-    "woolly mammoth",
-    "sabre tooth tiger",
-    "elephant",
-    "pelican",
-    "goat",
-    "wolf",
-    "great wolf",
-    "tiger"
-  ],
-  people: [
-    "korra",
-    "sam",
-    "leo",
-    "dash",
-    "whitney",
-    "sankara",
-    "liliana",
-    "ruthie",
-    "ruby",
-    "sophia",
-    "mira",
-    "chase",
-    "val",
-    "jenny",
-    "amy",
-    "rebecca",
-    "bea",
-    "trey",
-    "daniel",
-    "baah",
-  ],
-  cars: [
-    "mustang",
-    "bugatti",
-    "toyota",
-    "chevy",
-    "double-decker bus",
-    "minivan",
-    "van",
-    "bus",
-    "forklift",
-    "limo",
-    "firetruck",
-    "ambulance",
-    "police car",
-    "car",
-    "matchbox",
-    "delorean",
-    "kitt",
-    "accopaopa",
-    "flying car"
-  ],
-  cartoons: [
-    "bluey",
-    "bingo",
-    "mom",
-    "dad",
-    "bandit",
-    "chili",
-    "superkitties",
-    "ginny",
-    "sparks",
-    "buddy",
-    "bitsy",
-    "paw patrol",
-    "chase",
-    "marshall",
-    "skye",
-    "zuma",
-    "everest",
-    "rubble",
-    "rider",
-    "liberty",
-  ],
-  youtubers: [
-    "camodo gaming",
-    "kindly keyin",
-    "unspeakable",
-    "mr beast",
-    "spycakes",
-    "ob",
-    "glitch",
-    "oh my god person",
-    "preston",
-    "the angry videogame nerd",
-    "isabel and caleb"
-  ],
-  videogames: [
-    "wobbly life",
-    "minecraft",
-    "i am fish",
-    "beamng",
-    "teardown",
-    "dronko wanko",
-    "big brain run",
-    "animal suika",
-    "gato roboto",
-    "super mario bros",
-    "plants vs zombies",
-  ],
-  songs: ["lava chicken", "im a gummy bear", "unstopable"],
-  movies: [
-    "ghostbusters",
-    "daddy daycare",
-    "home alone",
-    "garfield",
-    "minecraft movie",
-    "super mario bros movie",
-    "pixels",
-    "kungfu panda",
-    "",
-  ],
-  // tvshows: ["dexter"],
-  books: [
-    "i want my book back",
-    "murder the truth",
-    "the hug machine",
-    "lou",
-    "peanut goes for the gold",
-    "you read to me i'll read to you",
-    "if you give a mouse a cookie",
-    "if you give a cat a cupcake",
-    "if you give a moose a muffin",
-    "kitty",
-    "goodnight moon",
-    "click clack goodnight",
-    "little blue truck",
-    "my bike",
-    "the crayons love our planet",
-    "too many rabbits",
-    "inside cat",
-    "mad at dad",
-    "who is the mystery reader",
-    "cats can't read",
-    "penelope rex and the problem with pets",
-    "where the wild things are",
-    "the cat way",
-    "no david",
-    "that is not a good idea"
-  ],
-  scrabbledictionary: dictionary,
-  // games: [""]
-};
 
 let word;
 
@@ -183,7 +22,20 @@ function selectRandomWord() {
   const category = wordList[this.id];
   const randomNum = Math.floor(Math.random() * category.length);
   // console.log(randomNum)
-  word = category[randomNum];
+  if (Number(category[randomNum])=== "NaN") {
+    console.log(category[randomNum])
+  word = category[randomNum].toLowerCase();
+  } else {
+    // console.log(randomNum)
+    // console.log(wordList)
+    // console.log(this.id)
+    // console.log(category)
+    // console.log(category[randomNum])
+    //     console.log(category[randomNum])
+
+    word = category[randomNum].toString()
+  }
+
   // console.log(word)
   document.removeEventListener("keypress", handleSubmitStartingWord);
 
@@ -196,44 +48,11 @@ function selectRandomWord() {
   addTextField();
 }
 
-const allowedCharacters = [
-  "a",
-  "b",
-  "c",
-  "d",
-  "e",
-  "f",
-  "g",
-  "h",
-  "i",
-  "j",
-  "k",
-  "l",
-  "m",
-  "n",
-  "o",
-  "p",
-  "q",
-  "r",
-  "s",
-  "t",
-  "u",
-  "v",
-  "w",
-  "x",
-  "y",
-  "z",
-  " ",
-  "-",
-  "'",
-];
 
 let usedPile = [];
 
 // const server = `http://127.0.0.1:5500/client`;
 const server = `https://danhenrydev.com/projects/hangman/client`;
-
-const inputField = document.getElementById("inputField");
 
 inputField.value = "hello";
 
@@ -247,6 +66,8 @@ document.addEventListener("keypress", handleSubmitStartingWord);
 function placeEmptySpaces(word) {
   document.getElementById("wordEntry").remove();
   document.getElementById("categories").remove();
+  console.log(typeof word, word)
+  if (typeof word !== "number") {
   for (let i = 0; i < word.length; i++) {
     const emptyLetter = document.createElement("span");
     emptyLetter.className = "emptyLetters";
@@ -256,6 +77,7 @@ function placeEmptySpaces(word) {
       emptyLetter.style.borderBottom = "0";
     }
   }
+}
 
   // This should bring up the keyboard on mobile
   inputField.click();
@@ -325,6 +147,7 @@ function handleSubmitStartingWord(event) {
   const wordEntry = document.getElementById("wordEntry");
 
   word = wordEntry.value;
+  console.log(typeof word)
   // console.log(word)
   for (let i = 0; i < word.length; i++) {
     if (!allowedCharacters.includes(word[i])) {
@@ -383,9 +206,15 @@ async function lookUpWordInDictionary(word) {
 async function createEndGameContent() {
   const defcont = document.createElement("div");
   console.log(word);
-  const text = await lookUpWordInDictionary(word);
-  console.log(text);
-
+  let text;
+  if (word === "67"){
+    text = "67! 67! 67! 67! 67! 67! 67! 67! 67! "
+  }
+  else {
+    text = await lookUpWordInDictionary(word);
+    console.log(text);
+  }
+  
   defcont.textContent = text;
 
   const hr = document.createElement("hr");
