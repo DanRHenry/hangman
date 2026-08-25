@@ -150,7 +150,7 @@ function handleSubmitStartingWord(event) {
   console.log(typeof word)
   // console.log(word)
   for (let i = 0; i < word.length; i++) {
-    if (!allowedCharacters.includes(word[i])) {
+    if (!allowedCharacters.includes(word[i].toLowerCase())) {
       return;
     }
   }
